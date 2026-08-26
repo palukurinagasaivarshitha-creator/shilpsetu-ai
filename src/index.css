@@ -1,0 +1,181 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,600&family=Outfit:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Outfit', system-ui, sans-serif;
+  --font-mono: 'DM Mono', 'Courier New', monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Outfit', system-ui, sans-serif;
+  background-color: #C8B99A;
+  color: #2A2520;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.font-mono-label {
+  font-family: 'DM Mono', monospace;
+}
+
+/* Hide scrollbars */
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle Indian geometric dot pattern */
+.pattern-dots {
+  background-image: radial-gradient(circle, rgba(196, 146, 42, 0.15) 1.5px, transparent 1.5px);
+  background-size: 18px 18px;
+}
+
+/* Diamond pattern */
+.pattern-diamond {
+  background-image:
+    linear-gradient(45deg, rgba(196, 146, 42, 0.08) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(196, 146, 42, 0.08) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(196, 146, 42, 0.08) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(196, 146, 42, 0.08) 75%);
+  background-size: 10px 10px;
+  background-position: 0 0, 0 5px, 5px -5px, -5px 0px;
+}
+
+/* Screen entrance animation */
+@keyframes slideInRight {
+  from { transform: translateX(40px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideInUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.screen-enter {
+  animation: slideInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.overlay-enter {
+  animation: slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fade-in {
+  animation: fadeIn 0.35s ease-out;
+}
+
+.slide-up {
+  animation: slideInUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Soft pulse for AI states */
+@keyframes pulseSoft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+.pulse-soft { animation: pulseSoft 1.8s ease-in-out infinite; }
+
+/* Range input */
+input[type=range] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: #E0D4BC;
+  border-radius: 2px;
+  outline: none;
+  width: 100%;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  background: #1E3A1C;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 3px solid #FAF6EE;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.22);
+}
+
+/* Progress bar */
+.progress-bar {
+  background: linear-gradient(90deg, #1E3A1C, #4A7C42);
+  border-radius: 99px;
+  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Step indicator */
+.step-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #E0D4BC;
+  transition: all 0.3s;
+}
+.step-dot.active {
+  width: 24px;
+  border-radius: 4px;
+  background: #1E3A1C;
+}
+.step-dot.done {
+  background: #4A7C42;
+}
+
+/* Card hover */
+.product-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.product-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(30, 58, 28, 0.12);
+}
+
+/* Active tap state */
+.tap-active:active {
+  transform: scale(0.97);
+}
+
+/* Gold accent border */
+.gold-border {
+  border: 1.5px solid rgba(196, 146, 42, 0.4);
+}
+
+/* Demand badge colors */
+.demand-high {
+  background: rgba(74, 124, 66, 0.12);
+  color: #2D5A27;
+  border: 1px solid rgba(74, 124, 66, 0.25);
+}
+.demand-medium {
+  background: rgba(196, 146, 42, 0.12);
+  color: #8B6A0F;
+  border: 1px solid rgba(196, 146, 42, 0.25);
+}
+.demand-low {
+  background: rgba(184, 92, 56, 0.12);
+  color: #8B3A1E;
+  border: 1px solid rgba(184, 92, 56, 0.25);
+}
